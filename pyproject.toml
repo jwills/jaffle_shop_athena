@@ -1,0 +1,10 @@
+[project]
+name = "jaffle-shop-athena"
+version = "0.1.0"
+description = "Jaffle Shop dbt demo running dbt-duckdb against Amazon Athena's DuckDB engine"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=2.0.1",
+    "dbt-duckdb @ git+https://github.com/duckdb/dbt-duckdb.git@main",
+]

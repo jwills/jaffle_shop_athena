@@ -1,0 +1,35 @@
+jaffle_shop_athena:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ":memory:"
+      database: ath
+      schema: "{{ env_var('ATHENA_SCHEMA', 'jaffle_shop') }}"
+      threads: 1
+      disable_transactions: true
+      retries:
+        query_attempts: 3
+        retryable_exceptions:
+          - IOException
+          - CatalogException
+      extension_repositories:
+        - aws.amazon.com
+      extensions:
+        - aws
+        - name: athena
+          repo: aws.amazon.com
+      secrets:
+        - name: athena_creds
+          type: aws
+          provider: credential_chain
+          region: "{{ env_var('AWS_REGION', 'us-east-1') }}"
+          refresh: auto
+      attach:
+        - path: "arn:aws:athena"
+          alias: ath
+          type: athena
+          secret: athena_creds
+          options:
+            region: "{{ env_var('AWS_REGION', 'us-east-1') }}"
+            workgroup: "{{ env_var('ATHENA_WORKGROUP') }}"

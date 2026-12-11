@@ -1,0 +1,33 @@
+name: jaffle_shop_athena
+version: "1.0.0"
+config-version: 2
+
+profile: jaffle_shop_athena
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Base S3 prefix for Athena table storage; used by macros/create_table_options.sql
+  # to emit WITH (type = '...', location = '<prefix>/jaffle_shop/<schema>/<table>').
+  athena_s3_prefix: "{{ env_var('ATHENA_S3_PREFIX') }}"
+
+seeds:
+  jaffle_shop_athena:
+    +fast: false
+    # Athena Glue views can only read HIVE tables (not ICEBERG), so keep raw seeds as HIVE
+    # while marts use ICEBERG for full DML/incremental support.
+    +athena_table_type: HIVE
+
+models:
+  jaffle_shop_athena:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

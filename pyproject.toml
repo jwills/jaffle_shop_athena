@@ -6,5 +6,5 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "duckdb>=2.0.1",
-    "dbt-duckdb @ git+https://github.com/duckdb/dbt-duckdb.git@main",
+    "dbt-duckdb>=1.12.0",
 ]

@@ -29,8 +29,6 @@ source .venv/bin/activate
 pip install .
 ```
 
-> **Note:** `pyproject.toml` currently installs `dbt-duckdb` from `main` until the Athena catalog support lands in a PyPI release.
-
 ### 2. Configure environment variables
 
 Copy `.env.example` to `.env` and fill in your AWS / Athena values:

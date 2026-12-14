@@ -1,19 +1,4 @@
 {% macro duckdb__create_table_options(relation, temporary) -%}
-  {%- if temporary -%}
-    {{ return('') }}
-  {%- endif -%}
-
-  {%- set table_properties = config.get('table_properties', '') -%}
-  {%- set is_staging = (
-      this is defined
-      and relation.schema
-      and this.schema
-      and relation.schema | lower != this.schema | lower
-  ) -%}
-  {%- if table_properties and not is_staging -%}
-    {{ return(table_properties) }}
-  {%- endif -%}
-
   {%- set s3_prefix = var('athena_s3_prefix', '') | trim -%}
   {%- if s3_prefix -%}
     {%- set base = s3_prefix.rstrip('/') -%}

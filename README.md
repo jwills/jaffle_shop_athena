@@ -68,7 +68,7 @@ uv run dbt run --profiles-dir .
 
 ## Architecture & Athena-specific notes
 
-- **Autocommit (`disable_transactions: true`)**: Athena does not support explicit multi-statement transactions, so `profiles.yml` sets `disable_transactions: true`.
+- **Built-in Athena catalog defaults**: Attaching with `type: athena` in `dbt-duckdb >= 1.12.0` automatically enables autocommit (no explicit transactions), in-place table/view rebuilds, native `PARTITIONED BY`, and remote `dbt_temp` incremental staging.
 - **Hive seeds + Iceberg marts**: Raw seeds (`raw_*`) are materialized as `HIVE` tables because Athena Glue views (`stg_*`) read Hive tables, while mart models (`customers`, `orders`) use `ICEBERG` for full DML (`DELETE`/`INSERT`) incremental support and native `PARTITIONED BY`.
 - **`macros/create_table_options.sql`**: Emits `WITH (type = '...', location = '...')` for every table (including `dbt_temp` staging tables), appending `invocation_id` to Hive table locations so `DROP` + `CREATE` rebuilds never read stale Parquet files.
 - **Retries**: `profiles.yml` includes `CatalogException` in `retries.retryable_exceptions` because Athena's DuckDB extension occasionally requires a single retry right after `CREATE TABLE` before the newly created table is visible to the planner.

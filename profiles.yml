@@ -7,7 +7,6 @@ jaffle_shop_athena:
       database: ath
       schema: "{{ env_var('ATHENA_SCHEMA', 'jaffle_shop') }}"
       threads: 1
-      disable_transactions: true
       retries:
         query_attempts: 3
         retryable_exceptions:
